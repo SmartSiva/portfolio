@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 445">
+ <defs>
+  <radialGradient id="spot" cx=".58" cy=".35" r=".7"><stop stop-color="#438a97"/><stop offset="1" stop-color="#102535"/></radialGradient>
+  <linearGradient id="top" x1=".2" y1="1" x2=".75" y2="0"><stop stop-color="#79bbcf"/><stop offset=".18" stop-color="#315d76"/><stop offset=".9" stop-color="#173449"/><stop offset="1" stop-color="#5099ac"/></linearGradient>
+  <linearGradient id="fold" x1=".27" y1="0" x2=".45" y2="1"><stop stop-color="#acd1d5"/><stop offset=".64" stop-color="#fdffff"/><stop offset=".92" stop-color="#bfe9eb"/><stop offset="1" stop-color="#84c3d1"/></linearGradient>
+  <linearGradient id="face" x2=".2" y2="1"><stop stop-color="#2c5063"/><stop offset="1" stop-color="#0e1a2a"/></linearGradient>
+  <filter id="blur" x="-50%" y="-70%" width="200%" height="250%"><feGaussianBlur stdDeviation="18"/></filter>
+ </defs>
+ <path fill="url(#spot)" d="M0 0H640V445H0Z"/>
+ <g fill="none" stroke="#70ebed" stroke-opacity=".15"><circle cx="320" cy="215" r="166"/><circle cx="320" cy="215" r="207"/><circle cx="320" cy="215" r="245"/></g>
+ <ellipse cx="334" cy="335" rx="202" ry="36" filter="url(#blur)" fill="#03121d"/>
+ <g transform="translate(5,1)">
+  <path d="M127 211 265 136 505 180 505 289Q505 305 490 310L386 360Q374 366 353 362L144 315Q127 312 127 299Z" fill="url(#face)" stroke="#102934" stroke-width="2"/>
+  <path d="M375 255 505 187V291Q505 305 490 310L386 360Q379 364 371 364Z" fill="#0c1723"/>
+  <path d="M132 191 253 136Q265 131 282 134L491 169Q505 172 505 182V202L375 275 128 218Q120 200 132 191Z" fill="url(#top)" stroke="#75adc0"/>
+  <path d="M132 191 351 235Q370 239 372 254L373 274 142 224Q123 221 125 206Q124 196 132 191Z" fill="#366778"/>
+  <path d="m193 181 44-23 208 36-44 23z" fill="#08131e"/>
+  <path d="m207 179 189 34q34-21 34-77V59L242 27v72q0 62-35 80Z" fill="url(#fold)" stroke="#e5ffff"/>
+  <g transform="matrix(1 .175 0 1 263 53)" fill="#244753">
+    <text x="0" y="13" font-size="15" font-weight="bold" font-family="sans-serif" letter-spacing="2">PRINT SHOP</text>
+    <path d="M0 27H143" stroke="#6ba3b4" stroke-width="2" stroke-dasharray="5 3"/>
+    <path fill="#568591" d="M0 38H105V43H0ZM0 52H73V57H0ZM0 66H88V71H0ZM121 38H143V43H121ZM121 52H143V57H121ZM121 66H143V71H121Z"/>
+    <rect x="-4" y="83" width="144" height="22" rx="4" fill="#148e89"/><text x="48" y="99" font-size="14" font-weight="bold" font-family="sans-serif" fill="white" letter-spacing="3">PAID</text>
+  </g>
+  <path d="M149 246 339 289V325L149 282Z" fill="#050e17" stroke="#578598" stroke-width="2"/>
+  <path d="M161 266 326 302Q303 336 247 388L77 343Q147 301 161 266Z" fill="url(#fold)"/>
+  <path d="M161 266 326 302 322 307 157 271Z" fill="#416578"/>
+  <path d="m169 284 123 27m-132-16 94 21m-106-12 108 25m-124-12 67 16" stroke="#8ab6c1" stroke-width="5"/>
+  <path d="m181 213 60 12" stroke="#41ffdf" stroke-width="5" stroke-linecap="round"/>
+  <path d="m400 272 74-38m-74 48 74-38m-74 48 74-38m-74 48 74-38" stroke="#25465b" stroke-width="3"/>
+  <ellipse cx="322" cy="243" rx="9" ry="7" fill="#46ffca"/>
+ </g>
+</svg>

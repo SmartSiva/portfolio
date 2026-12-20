@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTrack | Home Automation Business</title>
+<style>
+:root{--navy:#172554;--blue:#3157d5;--bg:#f4f6fb;--muted:#718096;--green:#16845b;--orange:#d98218;--line:#e8ecf4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#1f2937}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#111d46;color:white;padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;padding:0 9px}.logo{width:38px;height:38px;border-radius:12px;background:#4569e8;display:grid;place-items:center;font-size:20px}.rolebox{background:#1d2c5b;border:1px solid #344477;padding:12px;border-radius:13px}.rolebox small{display:block;color:#aab7df;margin-bottom:7px}.rolebox select{width:100%;background:#293b72;color:white;border:0;padding:9px;border-radius:8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c6d0ed;text-align:left;padding:12px 13px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#293b72;color:white}.sidefoot{margin-top:auto;color:#aab7df;font-size:12px;padding:8px}
+.main{flex:1;min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar h2{font-size:18px;margin:0;color:var(--navy)}.top-actions{display:flex;align-items:center;gap:14px}.iconbtn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px}.avatar{width:36px;height:36px;background:#e8edff;color:var(--blue);display:grid;place-items:center;border-radius:50%;font-weight:800}
+.content{padding:28px;max-width:1450px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:23px}.welcome h1{margin:0 0 5px;color:var(--navy);font-size:27px}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700}.btn.secondary{background:#e9edff;color:var(--blue)}.btn.green{background:var(--green)}.btn.small{padding:8px 11px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:23px}.stat,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 12px #17255408}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#edf1ff;color:var(--blue);font-size:18px}.stat strong{display:block;font-size:27px;color:var(--navy);margin-top:9px}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:17px;margin-bottom:18px}.card h3{margin:0 0 15px;color:var(--navy);font-size:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sectionhead h3{margin:0}.task{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}.check{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.taskbody{flex:1}.taskbody b{font-size:13px}.taskbody p{font-size:12px;color:var(--muted);margin:4px 0}.taskmeta{font-size:11px;color:var(--blue)}.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#fff3df;color:var(--orange);white-space:nowrap}.pill.good{background:#e4f5ed;color:var(--green)}.pill.blue{background:#e9edff;color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.tablewrap{overflow-x:auto}.person{display:flex;align-items:center;gap:9px}.miniavatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#edf1ff;color:var(--blue);font-weight:800;font-size:11px}
+.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.pagehead h1{margin:0 0 5px;color:var(--navy);font-size:25px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 12px;outline:none;width:100%}.toolbar input{max-width:280px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:#536078;font-weight:700}.field.full{grid-column:1/-1}.modalback{display:none;position:fixed;inset:0;background:#0b153b77;z-index:20;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;border-radius:18px;padding:23px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 17px;color:var(--navy)}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}.locknote{background:#e8f6ef;color:#176c4c;padding:13px;border-radius:12px;font-size:12px;margin-bottom:15px}.empty{padding:30px;text-align:center;color:var(--muted)}.notice{padding:13px;border-radius:12px;background:#fff5e7;margin-bottom:10px;font-size:13px}.employeehero{background:linear-gradient(120deg,#172554,#3157d5);color:white;border-radius:18px;padding:22px;margin-bottom:18px}.employeehero small{color:#d4ddff;letter-spacing:.08em}.employeehero h2{margin:7px 0;font-size:24px}.progress{height:8px;background:#ffffff44;border-radius:20px;overflow:hidden;margin-top:13px}.progress span{display:block;height:100%;background:white;border-radius:20px}
+@media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px;gap:10px}.brand{padding:0 4px}.rolebox{display:flex;align-items:center;gap:12px;padding:8px}.rolebox small{margin:0;white-space:nowrap}.rolebox select{max-width:190px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidefoot{display:none}.topbar{height:58px;padding:0 15px}.content{padding:17px}.welcome h1{font-size:22px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.stat-top{font-size:11px}.grid2{gap:12px}.pagehead{display:block}.pagehead .btn{margin-top:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.thumb{position:relative;height:96px;border-radius:12px;overflow:hidden;background:#e9edff;cursor:pointer}.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}.thumb .play{position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:22px;background:#0b153b44}  .toolbar input.sb{max-width:none;flex:1;min-width:220px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px}.tagchip input{display:none}.tagchip span{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;cursor:pointer}.tagchip input:checked+span{background:#2150e8;color:#fff;border-color:#2150e8}
+tfoot td{border-top:2px solid var(--line);border-bottom:0}
+@media print{.sidebar,.topbar,.toolbar,.btn{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">⌘</div><span>SmartTrack</span></div>
+  <div class="rolebox"><small>DEMO ROLE</small><select id="roleSelect" onchange="switchRole(this.value)"><option value="owner">Shop Owner</option><option value="Employee 01">Employee 01</option><option value="Employee 02">Employee 02</option><option value="Employee 03">Employee 03</option><option value="Employee 04">Employee 04</option></select></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidefoot">Home Automation Workspace<br>Demo version · Sample data</div>
+</aside>
+<main class="main">
+<header class="topbar"><h2 id="topTitle">Overview</h2><div class="top-actions"><button class="iconbtn" onclick="openNotifications()">♧ Notifications <span id="noticeCount">2</span></button><div class="avatar" id="avatar">O</div></div></header>
+<div class="content">
+<section class="page active" id="page-dashboard"></section>
+<section class="page" id="page-tasks"></section>
+<section class="page" id="page-leads"></section>
+<section class="page" id="page-construction"></section>
+<section class="page" id="page-sitemedia"></section>
+<section class="page" id="page-fuel"></section>
+<section class="page" id="page-positive"></section>
+<section class="page" id="page-appointments"></section>
+<section class="page" id="page-reports"></section>
+<section class="page" id="page-weekly"></section>
+<section class="page" id="page-notifications"></section>
+</div></main></div>
+
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div id="modalContent"></div></div></div>
+<script>
+const employees=['Employee 01','Employee 02','Employee 03','Employee 04'];
+let role='owner', currentPage='dashboard';
+let tasks=[
+{id:1,title:'Call new enquiries',desc:'Contact today’s new home automation enquiries.',who:'Employee 01',due:'Today · 11:00 AM',status:'Assigned'},
+{id:2,title:'Follow up positive leads',desc:'Call customers interested in smart door locks and solar.',who:'Employee 02',due:'Today · 1:00 PM',status:'In Progress'},
+{id:3,title:'Arrange site visit',desc:'Confirm customer visit and share location.',who:'Employee 03',due:'Today · 3:30 PM',status:'Assigned'},
+{id:4,title:'Update appointment status',desc:'Update outcomes of customer demos.',who:'Employee 04',due:'Today · 5:00 PM',status:'Completed'}
+];
+let leads=[
+{id:1,name:'Client A',phone:'0000000000',location:'Madurai',type:'Individual Client',tags:'Smart Switches, Lighting Control',product:'3BHK full home automation',source:'Website',status:'Interested',who:'Employee 01',next:'06 Nov 2026'},
+{id:2,name:'Client B',phone:'0000000000',location:'Chennai',type:'Architect',tags:'Smart Door Lock, Video Door Phone',product:'Client villa project',source:'Referral',status:'Follow-up',who:'Employee 02',next:'07 Nov 2026'},
+{id:3,name:'Client C',phone:'0000000000',location:'Pallavaram',type:'Builder',tags:'Gate Automation, CCTV & Security',product:'12-flat apartment',source:'Walk-in',status:'Site Visit',who:'Employee 03',next:'08 Nov 2026'},
+{id:4,name:'Client D',phone:'0000000000',location:'Madurai',type:'Construction',tags:'Solar, Sensors',product:'Commercial building',source:'Expo',status:'Positive',who:'Employee 04',next:'10 Nov 2026'}
+];
+let construction=[
+{id:1,name:'Client E',phone:'0000000000',location:'Paravai',stage:'Site Visit',who:'Employee 02',ledger:[
+ {id:1,date:'2026-11-02',desc:'Advance from customer',type:'Payment received',cat:'Payment',dir:'credit',qty:0,rate:0,amount:100000},
+ {id:2,date:'2026-11-04',desc:'Cement bags',type:'Material purchase',cat:'Material',dir:'debit',qty:50,rate:420,amount:21000},
+ {id:3,date:'2026-11-05',desc:'Mason and helpers',type:'Labour payment',cat:'Labour',dir:'debit',qty:6,rate:900,amount:5400}]},
+{id:2,name:'Client F',phone:'0000000000',location:'Madurai',stage:'Contacted',who:'Employee 01',ledger:[]}];
+let positive=[{name:'Client D',phone:'0000000000',product:'Solar Panel + Smart Lock',notes:'Requested December follow-up',who:'Employee 04'}];
+let appointments=[{name:'Client G',purpose:'Home automation demo',when:'10 Nov · 10:00 AM',who:'Employee 02',status:'Scheduled'},{name:'Client C',purpose:'Gate automation site visit',when:'11 Nov · 2:30 PM',who:'Employee 03',status:'Confirm'}];
+let reports=[
+{id:1,who:'Employee 01',date:'03 Nov 2026',calls:38,interested:7,appointments:2,notes:'Two customers requested quotations.',time:'5:42 PM',locked:true},
+{id:2,who:'Employee 02',date:'03 Nov 2026',calls:42,interested:9,appointments:3,notes:'Follow-up scheduled for Friday.',time:'5:51 PM',locked:true}
+];
+let corrections=[], notifications=['New task assigned: Check your task list.','Daily report reminder: Submit by 5:30 PM.'];
+const ownerNav=[['dashboard','▦','Overview'],['tasks','✓','Tasks'],['leads','♙','Lead Management'],['construction','⌂','Construction'],['sitemedia','◉','Site Photos'],['fuel','⛽','Fuel Allowance'],['positive','★','Positive Leads'],['appointments','▣','Appointments'],['reports','▤','Daily Reports'],['weekly','▥','Weekly Summary']];
+const empNav=[['dashboard','▦','My Day'],['tasks','✓','My Tasks'],['leads','♙','My Leads'],['construction','⌂','Construction'],['sitemedia','◉','Site Photos'],['fuel','⛽','Fuel Allowance'],['positive','★','Positive Leads'],['appointments','▣','Appointments'],['reports','▤','Daily Report']];
+function isOwner(){return role==='owner'}
+function visible(items){return isOwner()?items:items.filter(x=>x.who===role)}
+function switchRole(v){role=v;document.getElementById('avatar').textContent=isOwner()?'O':v.slice(-2);renderNav();go('dashboard')}
+function renderNav(){let items=isOwner()?ownerNav:empNav;document.getElementById('nav').innerHTML=items.map(([id,ic,label])=>`<button class="${currentPage===id?'active':''}" onclick="go('${id}')"><span>${ic}</span>${label}</button>`).join('')}
+function go(id){currentPage=id;openProject=null;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.getElementById('topTitle').textContent=(isOwner()?ownerNav:empNav).find(x=>x[0]===id)?.[2]||'SmartTrack';renderNav();renderPage()}
+function renderPage(){({dashboard:dashboardPage,tasks:tasksPage,leads:leadsPage,construction:constructionPage,sitemedia:sitemediaPage,fuel:fuelPage,positive:positivePage,appointments:appointmentsPage,reports:reportsPage,weekly:weeklyPage,notifications:notificationsPage}[currentPage]||dashboardPage)()}
+function dashboardPage(){
+ let mine=visible(tasks), done=mine.filter(t=>t.status==='Completed').length;
+ document.getElementById('page-dashboard').innerHTML=isOwner()?`
+ <div class="welcome"><div><h1>Good afternoon, Shop Owner 👋</h1><div class="muted">Here’s what’s happening in your home automation business.</div></div><button class="btn" onclick="taskModal()">＋ Assign task</button></div>
+ <div class="stats">${stat('Employees','04','♙')}${stat('Open tasks',tasks.filter(t=>t.status!=='Completed').length,'✓')}${stat('Total leads',leads.length,'⌕')}${stat('Reports filed',reports.length,'▤')}</div>
+ <div class="grid2"><div class="card"><div class="sectionhead"><h3>Team tasks</h3><a onclick="go('tasks')">View all →</a></div>${tasks.slice(0,4).map(taskRow).join('')}</div><div class="card"><h3>Today at a glance</h3>${metric('Tasks completed',`${done} / ${tasks.length}`)}${metric('Customer leads',`${leads.length} records`)}${metric('Appointments',`${appointments.length} scheduled`)}${metric('Reports submitted',`${reports.filter(r=>r.date==='04 Nov 2026').length} / 4`)}</div></div>
+ <div class="card"><div class="sectionhead"><h3>Recent daily reports</h3><a onclick="go('reports')">View all →</a></div>${reportTable(reports.slice(0,3))}</div>`:
+ `<div class="welcome"><div><h1>Welcome, ${role} 👋</h1><div class="muted">Your tasks and daily work overview.</div></div></div><div class="employeehero"><small>YOUR DAILY PROGRESS</small><h2>${done} / ${mine.length} tasks completed</h2><div class="progress"><span style="width:${mine.length?done/mine.length*100:0}%"></span></div></div><div class="stats">${stat('My tasks',mine.length,'✓')}${stat('Completed',done,'✔')}${stat('My leads',visible(leads).length,'♙')}${stat('My reports',reports.filter(r=>r.who===role).length,'▤')}</div><div class="card"><h3>My assigned tasks</h3>${mine.map(taskRow).join('')||'<div class="empty">No tasks assigned yet.</div>'}</div><div class="notice" style="margin-top:15px">⏰ Reminder: Submit your daily work report before 5:30 PM.</div>`;
+}
+function stat(label,value,icon){return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><strong>${value}</strong></div>`}
+function metric(k,v){return `<div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px"><span class="muted">${k}</span><b>${v}</b></div>`}
+function taskRow(t){return `<div class="task"><input class="check" type="checkbox" ${t.status==='Completed'?'checked':''} onchange="toggleTask(${t.id},this.checked)"><div class="taskbody"><b>${esc(t.title)}</b><p>${esc(t.desc)}</p><span class="taskmeta">${t.who} · ${t.due}</span></div>${badge(t.status)}</div>`}
+function badge(s){let good=['Completed','Interested','Positive','Locked','Scheduled'].includes(s);return `<span class="pill ${good?'good':s==='In Progress'?'blue':''}">${esc(s)}</span>`}
+function tasksPage(){let data=visible(tasks);document.getElementById('page-tasks').innerHTML=`<div class="pagehead"><div><h1>${isOwner()?'Task Management':'My Tasks'}</h1><div class="muted">Assign, track and complete daily activities.</div></div>${isOwner()?'<button class="btn" onclick="taskModal()">＋ Assign task</button>':''}</div><div class="card">${data.map(taskRow).join('')||'<div class="empty">No tasks found.</div>'}</div>`}
+function toggleTask(id,checked){let t=tasks.find(x=>x.id===id);if(t){t.status=checked?'Completed':'In Progress';renderPage()}}
+function leadsPage(){let data=visible(leads).filter(l=>hit(l,search.leads)&&(!leadStatus||l.status===leadStatus));document.getElementById('page-leads').innerHTML=`<div class="pagehead"><div><h1>Lead Management</h1><div class="muted">Customer enquiries, sources and follow-up dates.</div></div><button class="btn" onclick="leadModal()">＋ Add lead</button></div>${searchBar('leads',`<select onchange="leadStatus=this.value;renderPage()">${['','New','Interested','Follow-up','Site Visit','Positive','Not Interested'].map(o=>`<option value="${o}" ${leadStatus===o?'selected':''}>${o||'All statuses'}</option>`).join('')}</select>`)}<div class="card tablewrap"><table id="leadsTable"><thead><tr><th>Customer</th><th>Phone</th><th>Requirement</th><th>Assigned to</th><th>Next follow-up</th><th>Status</th></tr></thead><tbody>${data.map(l=>`<tr><td><b>${esc(l.name)}</b><br><small class="muted">${esc(l.type||'')}${l.type&&l.location?' · ':''}${esc(l.location)}</small></td><td>${esc(l.phone)}</td><td>${esc(l.tags||l.product)}<br><small class="muted">${esc(l.product&&l.tags?l.product+' · ':'')}${esc(l.source)}</small></td><td>${esc(l.who)}</td><td>${esc(l.next)}</td><td>${badge(l.status)}</td></tr>`).join('')}</tbody></table></div>`}
+function positivePage(){let data=visible(positive).filter(x=>hit(x,search.positive));document.getElementById('page-positive').innerHTML=`<div class="pagehead"><div><h1>Positive Leads</h1><div class="muted">Customers with strong purchase interest.</div></div><button class="btn" onclick="positiveModal()">＋ Add positive lead</button></div>${searchBar('positive')}<div class="card tablewrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Interested product</th><th>Notes</th><th>Assigned to</th></tr></thead><tbody>${data.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.product)}</td><td>${esc(x.notes)}</td><td>${esc(x.who)}</td></tr>`).join('')}</tbody></table></div>`}
+function appointmentsPage(){let data=visible(appointments);document.getElementById('page-appointments').innerHTML=`<div class="pagehead"><div><h1>Appointments</h1><div class="muted">Customer demos, calls and site visits.</div></div>${isOwner()?'<button class="btn" onclick="appointmentModal()">＋ Add appointment</button>':''}</div><div class="card tablewrap"><table><thead><tr><th>Customer</th><th>Purpose</th><th>Date & time</th><th>Assigned to</th><th>Status</th></tr></thead><tbody>${data.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.purpose)}</td><td>${esc(x.when)}</td><td>${esc(x.who)}</td><td>${badge(x.status)}</td></tr>`).join('')}</tbody></table></div>`}
+function reportsPage(){let data=visible(reports);document.getElementById('page-reports').innerHTML=`<div class="pagehead"><div><h1>${isOwner()?'Daily Work Reports':'My Daily Report'}</h1><div class="muted">Submitted reports are protected and read-only.</div></div>${!isOwner()?'<button class="btn" onclick="reportModal()">＋ Submit report</button>':''}</div><div class="locknote">🔒 Report lock policy: after submission, employees cannot edit or delete the original report. Owner corrections are stored separately in an audit trail.</div><div class="card tablewrap">${reportTable(data)}</div>`}
+function reportTable(data){return `<table><thead><tr><th>Employee</th><th>Date</th><th>Calls</th><th>Interested</th><th>Appointments</th><th>Submitted</th><th>Status</th></tr></thead><tbody>${data.map(r=>`<tr><td><b>${esc(r.who)}</b></td><td>${esc(r.date)}</td><td>${r.calls}</td><td>${r.interested}</td><td>${r.appointments}</td><td>${esc(r.time)}</td><td>${badge('Locked')} <button class="btn small secondary" onclick="viewReport(${r.id})">View</button></td></tr>`).join('')}</tbody></table>`}
+function weeklyPage(){let totalCalls=reports.reduce((s,r)=>s+r.calls,0),totalInt=reports.reduce((s,r)=>s+r.interested,0),totalAp=reports.reduce((s,r)=>s+r.appointments,0);document.getElementById('page-weekly').innerHTML=`<div class="pagehead"><div><h1>Weekly Summary</h1><div class="muted">Sample summary calculated from submitted demo reports.</div></div><button class="btn secondary" onclick="window.print()">Print summary</button></div><div class="stats">${stat('Total calls',totalCalls,'☎')}${stat('Interested leads',totalInt,'★')}${stat('Appointments',totalAp,'▣')}${stat('Reports submitted',reports.length,'▤')}</div><div class="card tablewrap"><h3>Employee performance</h3><table><thead><tr><th>Employee</th><th>Calls</th><th>Interested</th><th>Appointments</th><th>Reports</th></tr></thead><tbody>${employees.map(e=>{let rr=reports.filter(r=>r.who===e);return `<tr><td>${e}</td><td>${rr.reduce((s,r)=>s+r.calls,0)}</td><td>${rr.reduce((s,r)=>s+r.interested,0)}</td><td>${rr.reduce((s,r)=>s+r.appointments,0)}</td><td>${rr.length}</td></tr>`}).join('')}</tbody></table></div>`}
+function notificationsPage(){document.getElementById('page-notifications').innerHTML=`<div class="pagehead"><div><h1>Notifications</h1><div class="muted">Task and report reminders.</div></div></div><div class="card">${notifications.map(n=>`<div class="notice">🔔 ${esc(n)}</div>`).join('')}<div class="muted">Demo notifications are local sample messages. Push delivery needs backend configuration.</div></div>`}
+function openNotifications(){go('notifications')}
+function modal(title,body,submitLabel,fn){document.getElementById('modalContent').innerHTML=`<h2>${title}</h2>${body}<div class="modalactions"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" id="modalSubmit">${submitLabel}</button></div>`;document.getElementById('modalSubmit').onclick=fn;document.getElementById('modalback').classList.add('show')}
+function closeModal(){document.getElementById('modalback').classList.remove('show')}
+function field(label,id,placeholder='',type='text'){return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`}
+function selectField(label,id,opts){return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
+function taskModal(){modal('Assign new task',`<div class="formgrid">${field('Task title','fTitle','e.g. Call new enquiries')}${selectField('Assign employee','fWho',employees)}<div class="field full"><label>Description</label><textarea id="fDesc" rows="3" placeholder="Describe the task"></textarea></div>${field('Deadline','fDue','Today · 5:00 PM')}</div>`,'Assign task',()=>{let title=val('fTitle');if(!title)return alert('Enter a task title');tasks.unshift({id:Date.now(),title,desc:val('fDesc'),who:val('fWho'),due:val('fDue')||'Today',status:'Assigned'});notifications.unshift('New task assigned: '+title);closeModal();renderPage()})}
+const productTags=['Smart Switches','Lighting Control','Curtain / Blinds','CCTV & Security','Smart Door Lock','Video Door Phone','Gate Automation','Home Theatre','Sensors','Solar','Other'];
+function leadModal(){modal('Add customer lead',`<div class="formgrid">${field('Customer name','fName')}${field('Phone number','fPhone','10-digit mobile','tel')}${selectField('Customer type','fType',['Individual Client','Builder','Architect','Construction'])}${field('Location','fLoc')}<div class="field full"><label>Product details (tap to tag)</label><div class="tagrow" id="tagBox">${productTags.map(t=>`<label class="tagchip"><input type="checkbox" value="${t}"><span>${t}</span></label>`).join('')}</div></div>${field('Requirement notes (size, model, budget)','fProduct')}${selectField('Lead source','fSource',['Website','Referral','Walk-in','Expo','Phone call','Social media'])}${selectField('Assign employee','fWho',isOwner()?employees:[role])}${selectField('Status','fStatus',['New','Interested','Follow-up','Site Visit','Not Interested'])}${field('Next follow-up date','fNext','e.g. 08 Nov 2026')}</div>`,'Save lead',()=>{if(!val('fName'))return alert('Enter customer name');leads.unshift({id:Date.now(),name:val('fName'),phone:val('fPhone'),type:val('fType'),tags:[...document.querySelectorAll('#tagBox input:checked')].map(i=>i.value).join(', '),location:val('fLoc'),product:val('fProduct'),source:val('fSource'),who:val('fWho'),status:val('fStatus'),next:val('fNext')});closeModal();renderPage()})}
+function constructionModal(){modal('Add construction enquiry',`<div class="formgrid">${field('Customer name','fName')}${field('Phone','fPhone')}${field('Location','fLoc')}${selectField('Project stage','fStage',['New Enquiry','Contacted','Site Visit','Estimation','Quotation Sent','Work Started','Work Completed'])}${selectField('Assign employee','fWho',isOwner()?employees:[role])}</div>`,'Save enquiry',()=>{if(!val('fName'))return alert('Enter customer name');construction.unshift({id:Date.now(),ledger:[],name:val('fName'),phone:val('fPhone'),location:val('fLoc'),stage:val('fStage'),who:val('fWho')});closeModal();renderPage()})}
+function positiveModal(){modal('Add positive lead',`<div class="formgrid">${field('Customer name','fName')}${field('Phone','fPhone')}${field('Interested product','fProduct')}<div class="field full"><label>Notes</label><textarea id="fNotes"></textarea></div>${selectField('Assign employee','fWho',isOwner()?employees:[role])}</div>`,'Save lead',()=>{if(!val('fName'))return alert('Enter customer name');positive.unshift({name:val('fName'),phone:val('fPhone'),product:val('fProduct'),notes:val('fNotes'),who:val('fWho')});closeModal();renderPage()})}
+function appointmentModal(){modal('Add appointment',`<div class="formgrid">${field('Customer name','fName')}${field('Purpose','fPurpose')}${field('Date & time','fWhen','e.g. 10 Nov · 10:00 AM')}${selectField('Assign employee','fWho',employees)}${selectField('Status','fStatus',['Scheduled','Confirm','Completed','Cancelled'])}</div>`,'Save appointment',()=>{if(!val('fName'))return alert('Enter customer name');appointments.unshift({name:val('fName'),purpose:val('fPurpose'),when:val('fWhen'),who:val('fWho'),status:val('fStatus')});notifications.unshift('Appointment scheduled for '+val('fName'));closeModal();renderPage()})}
+function reportModal(){if(reports.some(r=>r.who===role&&r.date==='04 Nov 2026'))return alert('You have already submitted today’s report. It is locked.');modal('Submit daily work report',`<div class="locknote">⚠️ Review carefully. After submission, this report cannot be edited or deleted.</div><div class="formgrid">${field('Total calls made','fCalls','0','number')}${field('Interested leads','fInterested','0','number')}${field('Appointments fixed','fAppointments','0','number')}<div class="field full"><label>Work notes / pending follow-ups</label><textarea id="fNotes" rows="3"></textarea></div></div>`,'Submit & lock',()=>{let calls=Number(val('fCalls')),interested=Number(val('fInterested')),ap=Number(val('fAppointments'));if(!val('fCalls')||calls<0||interested<0||ap<0)return alert('Enter valid non-negative numbers');reports.unshift({id:Date.now(),who:role,date:'04 Nov 2026',calls,interested,appointments:ap,notes:val('fNotes'),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),locked:true});notifications.unshift('Daily report submitted and locked.');closeModal();renderPage()})}
+function viewReport(id){let r=reports.find(x=>x.id===id);modal('Submitted report · Read only',`<div class="locknote">🔒 LOCKED REPORT — Original data cannot be changed.</div><p><b>Employee:</b> ${esc(r.who)}</p><p><b>Date:</b> ${esc(r.date)}</p><p><b>Total calls:</b> ${r.calls}</p><p><b>Interested leads:</b> ${r.interested}</p><p><b>Appointments:</b> ${r.appointments}</p><p><b>Notes:</b> ${esc(r.notes)}</p><p><b>Submitted:</b> ${esc(r.time)}</p>${isOwner()?`<hr><div class="field"><label>Owner correction note (separate record)</label><textarea id="fCorrection" rows="2" placeholder="This does not change the original report"></textarea></div><button class="btn small secondary" onclick="addCorrection(${r.id})">Add correction note</button>`:''}<div id="correctionList">${corrections.filter(c=>c.id===r.id).map(c=>`<p class="muted">Owner note: ${esc(c.note)}</p>`).join('')}</div>`,'Close',closeModal)}
+function addCorrection(id){let note=val('fCorrection');if(!note)return;corrections.push({id,note});closeModal();viewReport(id)}
+function val(id){return document.getElementById(id)?.value.trim()||''}
+function filterTable(q,id){document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?'':'none')}
+function filterStatus(q,id){document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=!q||r.innerText.includes(q)?'':'none')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* ---- Search ---- */
+let search={leads:'',construction:'',positive:''},leadStatus='';
+function hit(x,q){return !q||Object.values(x).filter(v=>typeof v!=='object').join(' ').toLowerCase().includes(q.trim().toLowerCase())}
+function searchBar(k,extra=''){return `<div class="toolbar"><input class="sb" id="sb-${k}" type="text" placeholder="🔍 Search client name, phone, location, product..." value="${esc(search[k])}" oninput="searchIn('${k}',this.value)">${extra}${search[k]?`<button class="btn small secondary" onclick="searchIn('${k}','')">Clear</button>`:''}</div>`}
+function searchIn(k,v){search[k]=v;renderPage();let i=document.getElementById('sb-'+k);if(i){i.focus();i.setSelectionRange(v.length,v.length)}}
+/* ================= Shared helpers ================= */
+window.alert=function(m){let t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:9999;font-size:13px';document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
+function isoToday(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDate(i){let d=new Date(i+'T00:00:00');return isNaN(d)?i:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+function inr(n){n=Number(n)||0;return (n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
+
+/* ================= 1. SITE PHOTOS & VIDEOS ================= */
+let siteVisits=[
+{id:1,customer:'Client C',location:'Pallavaram',purpose:'Gate automation site survey',notes:'Gate width about 12 ft. Sliding gate motor suggested.',who:'Employee 03',date:'2026-11-08',media:[]}
+];
+let pendingFiles=[];
+function mediaItem(f){return {type:f.type.startsWith('video')?'video':'image',url:URL.createObjectURL(f),name:f.name}}
+function thumbHTML(m){return m.type==='video'?`<video src="${m.url}#t=0.1" preload="metadata" muted></video><span class="play">▶</span>`:`<img src="${m.url}" alt="${esc(m.name)}">`}
+function visitCard(v){
+ let photos=v.media.filter(m=>m.type==='image').length,videos=v.media.length-photos;
+ return `<div class="card" style="margin-bottom:14px"><div class="sectionhead"><div><h3>${esc(v.customer)}</h3><div class="muted">${esc(v.location)} · ${fmtDate(v.date)} · ${esc(v.who)}</div></div>${!isOwner()?`<button class="btn small secondary" onclick="addMediaModal(${v.id})">＋ Add media</button>`:''}</div>${v.purpose?`<div style="font-size:13px;margin-bottom:6px"><b>${esc(v.purpose)}</b></div>`:''}${v.notes?`<p class="muted" style="margin:0 0 10px">${esc(v.notes)}</p>`:''}${v.media.length?`<div class="vgrid">${v.media.map((m,i)=>`<div class="thumb" onclick="viewMedia(${v.id},${i})">${thumbHTML(m)}</div>`).join('')}</div><div class="muted" style="margin-top:8px">${photos} photo(s) · ${videos} video(s)</div>`:'<div class="muted">No photos or videos added yet.</div>'}</div>`}
+function sitemediaPage(){
+ let data=visible(siteVisits),all=data.reduce((a,v)=>a.concat(v.media),[]);
+ document.getElementById('page-sitemedia').innerHTML=`<div class="pagehead"><div><h1>Site Photos & Videos</h1><div class="muted">Sales engineers capture site conditions during customer visits.</div></div>${!isOwner()?'<button class="btn" onclick="siteVisitModal()">＋ Add site visit</button>':''}</div><div class="stats">${stat('Site visits',data.length,'⌂')}${stat('Photos',all.filter(m=>m.type==='image').length,'◉')}${stat('Videos',all.filter(m=>m.type==='video').length,'▶')}${stat('Engineers',new Set(data.map(v=>v.who)).size,'♙')}</div>${data.map(visitCard).join('')||'<div class="card empty">No site visits yet.</div>'}<div class="muted">Demo note: photos and videos stay in this browser session only. A live version needs file storage on a backend.</div>`}
+function filePicker(){return `<div class="field full"><label>Photos / videos (camera or gallery)</label><input id="fFiles" type="file" accept="image/*,video/*" multiple onchange="previewFiles(this)"></div><div class="field full" id="filePrev"></div>`}
+function previewFiles(inp){
+ pendingFiles=[...inp.files];
+ document.getElementById('filePrev').innerHTML=pendingFiles.length?`<div class="vgrid">${pendingFiles.map(f=>{let u=URL.createObjectURL(f);return `<div class="thumb">${f.type.startsWith('video')?`<video src="${u}#t=0.1" preload="metadata" muted></video><span class="play">▶</span>`:`<img src="${u}">`}</div>`}).join('')}</div><div class="muted" style="margin-top:6px">${pendingFiles.length} file(s) selected</div>`:''}
+function siteVisitModal(){
+ pendingFiles=[];
+ let names=[...new Set(leads.map(l=>l.name).concat(construction.map(c=>c.name)))];
+ modal('Add site visit',`<datalist id="custList">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="formgrid"><div class="field"><label>Customer</label><input id="fCust" list="custList" placeholder="Select or type name"></div>${field('Site location','fLoc')}${field('Purpose of visit','fPurpose','e.g. Wiring survey')}${field('Visit date','fVDate','','date')}<div class="field full"><label>Site notes</label><textarea id="fNotes" rows="3" placeholder="Measurements, issues, customer requirements"></textarea></div>${filePicker()}</div>`,'Save visit',()=>{
+  if(!val('fCust'))return alert('Enter customer name');
+  siteVisits.unshift({id:Date.now(),customer:val('fCust'),location:val('fLoc'),purpose:val('fPurpose'),notes:val('fNotes'),who:role,date:val('fVDate')||isoToday(),media:pendingFiles.map(mediaItem)});
+  notifications.unshift(role+' uploaded site visit details for '+val('fCust'));pendingFiles=[];closeModal();renderPage()});
+ document.getElementById('fVDate').value=isoToday()}
+function addMediaModal(id){
+ pendingFiles=[];let v=siteVisits.find(x=>x.id===id);
+ modal('Add media · '+esc(v.customer),`<div class="formgrid">${filePicker()}</div>`,'Upload',()=>{
+  if(!pendingFiles.length)return alert('Choose at least one photo or video');
+  v.media.push(...pendingFiles.map(mediaItem));pendingFiles=[];closeModal();renderPage()})}
+function viewMedia(id,i){
+ let v=siteVisits.find(x=>x.id===id),m=v.media[i];
+ modal(esc(v.customer)+' · '+fmtDate(v.date),m.type==='video'?`<video src="${m.url}" controls playsinline style="width:100%;border-radius:12px;background:#000"></video>`:`<img src="${m.url}" style="width:100%;border-radius:12px">`,'Close',closeModal)}
+
+/* ================= 2. PETROL READINGS & FUEL ALLOWANCE ================= */
+let fuelSettings={price:105,mileage:40};
+let fuel=[
+{id:1,who:'Employee 01',date:'2026-11-03',start:12450,end:12498,note:'Madurai site visits',price:105,mileage:40},
+{id:2,who:'Employee 02',date:'2026-11-03',start:8210,end:8262,note:'Customer demos',price:105,mileage:40}
+];
+function fuelCalc(r){if(r.end==null)return null;let km=r.end-r.start,litres=km/r.mileage;return {km,litres,amt:litres*r.price}}
+function fuelPage(){
+ let data=visible(fuel).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ let calcs=data.map(fuelCalc).filter(Boolean);
+ let km=calcs.reduce((s,c)=>s+c.km,0),litres=calcs.reduce((s,c)=>s+c.litres,0),amt=calcs.reduce((s,c)=>s+c.amt,0);
+ let open=!isOwner()&&fuel.find(r=>r.who===role&&r.end==null);
+ let top=isOwner()?`<div class="card" style="margin-bottom:15px"><h3>Allowance rates</h3><div class="formgrid">${field('Petrol price (₹ per litre)','fsPrice','','number')}${field('Bike mileage (km per litre)','fsMil','','number')}</div><div class="muted" style="margin-bottom:12px">Allowance = distance ÷ mileage × petrol price. Currently ${inr(fuelSettings.price/fuelSettings.mileage)} per km. New rates apply to readings closed after saving.</div><button class="btn small" onclick="saveFuelSettings()">Save rates</button></div>`
+ :`<div class="card" style="margin-bottom:15px">${open?`<h3>Day in progress</h3><div class="muted">Started ${fmtDate(open.date)} at ${open.start} km. Enter the end reading when you finish.</div><button class="btn green" style="margin-top:12px" onclick="endFuelModal(${open.id})">Add end reading</button>`:`<h3>Start your day</h3><div class="muted">Enter your odometer reading before you leave.</div><button class="btn" style="margin-top:12px" onclick="startFuelModal()">＋ Start reading</button>`}</div>`;
+ document.getElementById('page-fuel').innerHTML=`<div class="pagehead"><div><h1>${isOwner()?'Fuel Allowance':'My Fuel Allowance'}</h1><div class="muted">Start and end petrol (odometer) readings with automatic allowance.</div></div></div><div class="stats">${stat('Distance',km+' km','↔')}${stat('Fuel used',litres.toFixed(2)+' L','⛽')}${stat('Allowance',inr(amt),'₹')}${stat('Trips closed',calcs.length,'✔')}</div>${top}<div class="card tablewrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Start</th><th>End</th><th>Distance</th><th>Fuel</th><th>Allowance</th></tr></thead><tbody>${data.map(r=>{let c=fuelCalc(r);return `<tr><td><b>${esc(r.who)}</b>${r.note?`<br><small class="muted">${esc(r.note)}</small>`:''}</td><td>${fmtDate(r.date)}</td><td>${r.start}</td><td>${c?r.end:'<span class="pill blue">In progress</span>'}</td><td>${c?c.km+' km':'—'}</td><td>${c?c.litres.toFixed(2)+' L':'—'}</td><td>${c?`<b>${inr(c.amt)}</b>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No readings yet.</td></tr>'}</tbody></table></div>`;
+ if(isOwner()){document.getElementById('fsPrice').value=fuelSettings.price;document.getElementById('fsMil').value=fuelSettings.mileage}}
+function saveFuelSettings(){
+ let p=Number(val('fsPrice')),m=Number(val('fsMil'));
+ if(!(p>0)||!(m>0))return alert('Enter valid petrol price and mileage');
+ fuelSettings={price:p,mileage:m};renderPage()}
+function startFuelModal(){
+ modal('Start reading',`<div class="formgrid">${field('Start odometer reading (km)','fStart','e.g. 12500','number')}${field('Route / purpose (optional)','fNote','e.g. Site visits in Madurai')}</div>`,'Save start reading',()=>{
+  let s=Number(val('fStart'));
+  if(!val('fStart')||s<0)return alert('Enter a valid start reading');
+  let ends=fuel.filter(r=>r.who===role&&r.end!=null).map(r=>r.end),last=ends.length?Math.max(...ends):0;
+  if(s<last)return alert('Start reading is lower than your last end reading ('+last+' km). Please check.');
+  fuel.unshift({id:Date.now(),who:role,date:isoToday(),start:s,end:null,note:val('fNote')});
+  closeModal();renderPage()})}
+function fuelPreview(id){
+ let r=fuel.find(x=>x.id===id),e=Number(document.getElementById('fEnd').value),box=document.getElementById('fuelPrev');
+ if(!e||e<r.start){box.innerHTML='Enter an end reading higher than the start reading.';return}
+ let km=e-r.start,l=km/fuelSettings.mileage;
+ box.innerHTML=`Distance <b>${km} km</b> · Fuel <b>${l.toFixed(2)} L</b> · Allowance <b>${inr(l*fuelSettings.price)}</b>`}
+function endFuelModal(id){
+ let r=fuel.find(x=>x.id===id);
+ modal('End reading',`<p class="muted" style="margin-top:0">Start reading: <b>${r.start} km</b></p><div class="field"><label>End odometer reading (km)</label><input id="fEnd" type="number" placeholder="e.g. ${r.start+40}" oninput="fuelPreview(${id})"></div><div class="locknote" id="fuelPrev">Enter an end reading higher than the start reading.</div>`,'Save & calculate',()=>{
+  let e=Number(val('fEnd'));
+  if(!val('fEnd')||e<r.start)return alert('End reading must be equal to or higher than the start reading ('+r.start+')');
+  r.end=e;r.price=fuelSettings.price;r.mileage=fuelSettings.mileage;
+  notifications.unshift(role+' closed fuel reading: '+(e-r.start)+' km');closeModal();renderPage()})}
+
+/* ================= 3. CONSTRUCTION ACCOUNTS (material, labour, credit, debit, balance) ================= */
+let openProject=null;
+const ledgerTypes={'Material purchase':{cat:'Material',dir:'debit'},'Labour payment':{cat:'Labour',dir:'debit'},'Payment received':{cat:'Payment',dir:'credit'}};
+function ledgerTotals(p){
+ let L=p.ledger||[],sum=f=>L.filter(f).reduce((s,e)=>s+e.amount,0);
+ let credit=sum(e=>e.dir==='credit'),material=sum(e=>e.cat==='Material'),labour=sum(e=>e.cat==='Labour'),debit=material+labour;
+ return {credit,material,labour,debit,balance:credit-debit}}
+function balColor(b){return b<0?'#c0392b':'var(--green)'}
+function constructionPage(){
+ if(openProject!==null){let p=construction.find(x=>x.id===openProject);if(p)return accountsView(p);openProject=null}
+ let data=visible(construction).filter(x=>hit(x,search.construction));
+ document.getElementById('page-construction').innerHTML=`<div class="pagehead"><div><h1>Construction Enquiries</h1><div class="muted">Track construction customers, project stages and accounts.</div></div><button class="btn" onclick="constructionModal()">＋ Add enquiry</button></div>${searchBar('construction')}<div class="card tablewrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Location</th><th>Stage</th><th>Assigned to</th><th>Balance</th><th></th></tr></thead><tbody>${data.map(x=>{let t=ledgerTotals(x);return `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.location)}</td><td>${badge(x.stage)}</td><td>${esc(x.who)}</td><td><b style="color:${balColor(t.balance)}">${inr(t.balance)}</b></td><td><button class="btn small secondary" onclick="openProject=${x.id};renderPage()">Accounts</button></td></tr>`}).join('')}</tbody></table></div>`}
+function accountsView(p){
+ let t=ledgerTotals(p),run=0;
+ let rows=p.ledger.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).map(e=>{
+  run+=e.dir==='credit'?e.amount:-e.amount;
+  return `<tr><td>${fmtDate(e.date)}</td><td><b>${esc(e.desc)}</b><br><small class="muted">${esc(e.cat)}${e.qty&&e.rate?` · ${e.qty} × ${inr(e.rate)}`:''}</small></td><td>${e.dir==='debit'?inr(e.amount):''}</td><td>${e.dir==='credit'?inr(e.amount):''}</td><td><b style="color:${balColor(run)}">${inr(run)}</b></td>${isOwner()?`<td><button class="btn small secondary" onclick="delLedger(${p.id},${e.id})">✕</button></td>`:''}</tr>`}).join('');
+ document.getElementById('page-construction').innerHTML=`<div class="pagehead"><div><button class="btn small secondary" style="margin-bottom:10px" onclick="openProject=null;renderPage()">← Back to enquiries</button><h1>${esc(p.name)} · Accounts</h1><div class="muted">${esc(p.location)} · ${esc(p.stage)} · ${esc(p.who)}</div></div><div class="toolbar" style="margin:0"><button class="btn" onclick="ledgerModal(${p.id})">＋ Add entry</button></div></div><div class="stats">${stat('Credit (received)',inr(t.credit),'↓')}${stat('Material (debit)',inr(t.material),'▣')}${stat('Labour (debit)',inr(t.labour),'♙')}${stat('Balance',`<span style="color:${balColor(t.balance)}">${inr(t.balance)}</span>`,'₹')}</div><div class="card tablewrap"><table><thead><tr><th>Date</th><th>Particulars</th><th>Debit</th><th>Credit</th><th>Balance</th>${isOwner()?'<th></th>':''}</tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">No entries yet. Tap “Add entry”.</td></tr>`}</tbody>${p.ledger.length?`<tfoot><tr style="font-weight:800"><td colspan="2">Total</td><td>${inr(t.debit)}</td><td>${inr(t.credit)}</td><td style="color:${balColor(t.balance)}">${inr(t.balance)}</td>${isOwner()?'<td></td>':''}</tr></tfoot>`:''}</table></div><div class="muted" style="margin-top:10px">Credit = money received from the customer. Debit = material and labour spent. Balance = Credit − Debit.</div>`}
+function calcLedger(){
+ let q=Number(document.getElementById('fLQty').value),r=Number(document.getElementById('fLRate').value);
+ if(q>0&&r>0)document.getElementById('fLAmt').value=+(q*r).toFixed(2)}
+function ledgerModal(pid){
+ let p=construction.find(x=>x.id===pid);
+ modal('Add account entry',`<div class="formgrid"><div class="field full"><label>Entry type</label><select id="fLType"><option value="Material purchase">Material purchase — Debit</option><option value="Labour payment">Labour payment — Debit</option><option value="Payment received">Payment received — Credit</option></select></div>${field('Date','fLDate','','date')}${field('Description','fLDesc','e.g. Cement bags / Mason wages')}<div class="field"><label>Quantity / man-days</label><input id="fLQty" type="number" min="0" step="any" oninput="calcLedger()"></div><div class="field"><label>Rate / wage per day (₹)</label><input id="fLRate" type="number" min="0" step="any" oninput="calcLedger()"></div><div class="field full"><label>Amount (₹)</label><input id="fLAmt" type="number" min="0" step="any" placeholder="Auto-calculated, or type directly"></div></div>`,'Save entry',()=>{
+  let amount=Number(val('fLAmt')),type=val('fLType');
+  if(!val('fLDesc'))return alert('Enter a description');
+  if(!(amount>0))return alert('Enter a valid amount');
+  let q=Number(val('fLQty'))||0,r=Number(val('fLRate'))||0,m=ledgerTypes[type];
+  p.ledger.push({id:Date.now(),date:val('fLDate')||isoToday(),desc:val('fLDesc'),type,cat:m.cat,dir:m.dir,qty:q,rate:r,amount});
+  closeModal();renderPage()});
+ document.getElementById('fLDate').value=isoToday()}
+function delLedger(pid,eid){
+ let p=construction.find(x=>x.id===pid);p.ledger=p.ledger.filter(e=>e.id!==eid);renderPage()}
+
+renderNav();go('dashboard');
+</script>
+</body></html>
